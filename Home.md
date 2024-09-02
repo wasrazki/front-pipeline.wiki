@@ -231,6 +231,62 @@ sudo systemctl enable sonar
 sudo systemctl status sonar
 ```
 
+## Hashicorp Vault 
+
+### Update Package Repository and Upgrade Packages
+```
+sudo apt update
+sudo apt upgrade
+```
+
+### Add Hashicorp’s GPG key to your package manager
+` curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add - `
+### Add the repository itself to your list of package sources
+` sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main"`
+### Installation 
+`sudo apt install vault ` 
+
+### Configuring Vault 
+
+` sudo nano /etc/vault.d/vault.hcl `
+```
+...
+#HTTPS listener
+...
+listener "tcp" {
+  address       = "0.0.0.0:8200"
+  tls_cert_file = "/opt/vault/tls/tls.crt"
+  tls_key_file  = "/opt/vault/tls/tls.key"
+...
+}
+listener "tcp" {
+...
+  tls_cert_file = "/etc/letsencrypt/live/your_domain/fullchain.pem"
+  tls_key_file = "/etc/letsencrypt/live/your_domain/privkey.pem"
+}
+``` 
+### Initializing Vault 
+```
+sudo systemctl start vault.service
+sudo systemctl status vault.service
+```
+
+` export VAULT_ADDR=https://your_domain:8200 `
+
+`vault operator init -key-shares=3 -key-threshold=2 ` 
+The ouput will provide the keys to unseal the vault and the root token to login
+something like this: 
+```
+Output
+Unseal Key 1: eZcJeydRrqeSMZ1zTN+VVll9TFT2KvJy7VlnxUgtvuz5
+Unseal Key 2: ntmqCKq8rgNnKT1YSLCjVmCCZBAA3NwUeqxIyRpYD4Wm
+Unseal Key 3: 3FK1+Hsorh4p8/L9mki3VskaEU2eQhLqGOI/pJkTHMbx
+
+Initial Root Token: s.hY0ieybfDqCadz7JpL88uO3x
+``` 
+To Unseal the vault (do this three times each time with a different token)
+` vault operator unseal ` 
+
 
 
 

@@ -93,7 +93,75 @@ Purpose: Scan the Docker image for vulnerabilities using Trivy and upload the re
 Commands: 
 ` sh "trivy image --no-progress --exit-code 0 --severity HIGH,CRITICAL ${IMAGE_NAME}:${IMAGE_TAG} > trivy-image-scan" `
 
-### Trigger Release Pipeline
+
+# Download and Installation Guide 
+## Jenkins Controller 
+### The OS: Linux (Ubuntu 22.04 LTS) 
+### Update Package Repository and Upgrade Packages
+```
+sudo apt update
+sudo apt upgrade
+```
+### Installation of Java
+ ```
+sudo apt update
+sudo apt install fontconfig openjdk-17-jre
+java -version
+```
+### Agent installation 
+```
+sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
+  https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc]" \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+sudo apt-get update
+sudo apt-get install jenkins
+```
+
+## SonarQube
+### Update Package Repository and Upgrade Packages
+```
+sudo apt update
+sudo apt upgrade
+```
+
+### PostgreSQL 
+Add PostgresSQL repository
+```
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+wget -qO- https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /etc/apt/trusted.gpg.d/pgdg.asc &>/dev/null
+```
+Install PostgreSQL   
+```
+sudo apt update
+sudo apt-get -y install postgresql postgresql-contrib
+sudo systemctl enable postgresql
+``` 
+Create Database for Sonarqube
+```
+//Set password for postgres user
+sudo passwd postgres 
+// Change to the postgres user 
+su - postgres 
+// Create database user postgres
+createuser sonar 
+// Set password and grant privileges
+psql 
+ALTER USER sonar WITH ENCRYPTED password 'sonar';
+CREATE DATABASE sonarqube OWNER sonar;
+grant all privileges on DATABASE sonarqube to sonar;
+\q
+exit
+```
+
+
+
+
+
+
+
+
 
  
 

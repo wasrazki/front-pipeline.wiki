@@ -13,7 +13,7 @@ This project is a comprehensive Secure CI/CD Pipeline built using Jenkins, Hashi
 
 ### Cleanup Workspace
 Purpose: Clean the Jenkins workspace to avoid any conflicts with previous builds.
-Command: cleanWs()
+Command:  'cleanWs()'
 
 ### Checkout from SCM
 Purpose: Fetch the latest code from the main branch of the Git repository.

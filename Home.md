@@ -13,15 +13,15 @@ This project is a comprehensive Secure CI/CD Pipeline built using Jenkins, Hashi
 
 ### Cleanup Workspace
 Purpose: Clean the Jenkins workspace to avoid any conflicts with previous builds.
-Command:  'cleanWs()'
+Command:  `cleanWs()`
 
 ### Checkout from SCM
 Purpose: Fetch the latest code from the main branch of the Git repository.
-Command:  git branch: "main", credentialsId: 'vault-gitlab-access-token', url:'https://gitlab.com/pfa8681917/devsecops-pipeline-front'
+Command:  `git branch: "main", credentialsId: 'vault-gitlab-access-token', url:'https://gitlab.com/pfa8681917/devsecops-pipeline-front' `
 
 ### Install Modules
 Purpose: Install all necessary Node.js modules required for the build.
-Command: sh 'npm install --verbose -d'
+Command: `sh 'npm install --verbose -d'`
 
 ### SBOM Report Generation and Upload: 
 Purpose: Generate an SBOM report using Syft and upload it to cloud storage for auditing.
